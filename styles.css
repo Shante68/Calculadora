@@ -1,0 +1,223 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Calculadora */
+.calculator {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 340px;
+}
+
+/* Display */
+.display {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.display-expression {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    min-height: 24px;
+    word-break: break-all;
+    text-align: right;
+    margin-bottom: 8px;
+}
+
+.display-result {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #ffffff;
+    word-break: break-all;
+    text-align: right;
+    line-height: 1.2;
+    transition: all 0.2s ease;
+}
+
+.display-result.calculating {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Grid de botones */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Botones base */
+.btn {
+    border: none;
+    border-radius: 16px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    font-family: inherit;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.btn:hover::before {
+    opacity: 1;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Botones numéricos */
+.btn-number {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.btn-number:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Botón cero - ocupa 2 columnas */
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Botones de operación */
+.btn-operator {
+    background: rgba(79, 172, 254, 0.2);
+    color: #4facfe;
+}
+
+.btn-operator:hover {
+    background: rgba(79, 172, 254, 0.35);
+}
+
+/* Botón de limpiar */
+.btn-clear {
+    background: rgba(254, 107, 139, 0.2);
+    color: #fe6b8b;
+}
+
+.btn-clear:hover {
+    background: rgba(254, 107, 139, 0.35);
+}
+
+/* Botón igual */
+.btn-equals {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-equals:hover {
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    transform: translateY(-2px);
+}
+
+.btn-equals:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Texto del footer */
+.footer-text {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+/* Animación de presión de tecla */
+.btn.pressed {
+    transform: scale(0.92);
+    filter: brightness(1.2);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .calculator {
+        padding: 16px;
+        border-radius: 20px;
+    }
+    
+    .btn {
+        padding: 16px;
+        font-size: 1.2rem;
+        border-radius: 12px;
+    }
+    
+    .display {
+        padding: 16px 20px;
+        border-radius: 12px;
+    }
+    
+    .display-result {
+        font-size: 2rem;
+    }
+    
+    .buttons {
+        gap: 8px;
+    }
+}
+
+/* Animación suave de entrada */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculator {
+    animation: fadeIn 0.5s ease-out;
+}
